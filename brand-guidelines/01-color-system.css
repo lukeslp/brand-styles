@@ -1,0 +1,190 @@
+/* ==========================================================================
+   BRAND COLOR SYSTEM
+   ========================================================================== */
+
+/**
+ * This file defines the complete color system for the brand.
+ * - All colors are defined as CSS variables
+ * - Light and dark theme variations
+ * - Gradient palettes
+ * - Functional color applications
+ */
+
+:root {
+  /* ====== PRIMARY PALETTE - LIGHT THEME ====== */
+  --primary-color: #2970df;       /* Primary blue - buttons, links, key UI elements */
+  --primary-light: #5b92f0;       /* Lighter blue - hover states, backgrounds */
+  --primary-dark: #1a5bc5;        /* Darker blue - active states, secondary elements */
+  --primary-subtle: #e9f0fd;      /* Subtle blue - backgrounds, highlights */
+
+  /* ====== NEUTRAL PALETTE - LIGHT THEME ====== */
+  --background-color: #f8f5f0;    /* Warm off-white - main background */
+  --surface-color: #ffffff;       /* Pure white - cards, dialogs, surfaces */
+  --border-color: #e0d9c8;        /* Warm beige - borders, dividers */
+  --text-color: #333333;          /* Near black - primary text */
+  --text-secondary: #666666;      /* Dark gray - secondary text */
+  --text-tertiary: #94a3b8;       /* Light gray - metadata, less important text */
+
+  /* ====== CONTENT CONTAINERS - LIGHT THEME ====== */
+  --message-bg: #fff;             /* Message container background */
+  --user-message-bg: #f9f7f3;     /* User message background */
+  --code-bg: #f6f8fa;             /* Code block background */
+
+  /* ====== STATES - LIGHT THEME ====== */
+  --error-color: #e53e3e;         /* Red - errors, destructive actions */
+  --error-bg: #fff5f5;            /* Light red - error backgrounds */
+  --error-border: #fc8181;        /* Medium red - error borders */
+  
+  --success-color: #38a169;       /* Green - success messages, confirmations */
+  --success-bg: #f0fff4;          /* Light green - success backgrounds */
+  --success-border: #68d391;      /* Medium green - success borders */
+  
+  --warning-color: #dd6b20;       /* Orange - warnings, important notices */
+  --warning-bg: #fffaf0;          /* Light orange - warning backgrounds */
+  --warning-border: #fbd38d;      /* Medium orange - warning borders */
+  
+  --info-color: #3182ce;          /* Blue - informational messages */
+  --info-bg: #ebf8ff;             /* Light blue - informational backgrounds */
+  --info-border: #63b3ed;         /* Medium blue - informational borders */
+
+  /* ====== INTERACTION - LIGHT THEME ====== */
+  --focus-ring: rgba(45, 112, 223, 0.6); /* Focus indicators */
+  --overlay-bg: rgba(0, 0, 0, 0.5);     /* Modal overlays */
+  --shadow-color: rgba(0, 0, 0, 0.1);   /* Shadow base color */
+}
+
+/* ====== DARK THEME COLORS ====== */
+body.dark-theme {
+  /* ====== PRIMARY PALETTE - DARK THEME ====== */
+  --primary-color: #5b8eff;       /* Brighter blue for dark theme buttons */
+  --primary-light: #80a7ff;       /* Lighter blue - hover states */
+  --primary-dark: #3a7ae0;        /* Slightly darker blue - active states */
+  --primary-subtle: #1a2e4f;      /* Subtle blue - backgrounds, highlights */
+
+  /* ====== NEUTRAL PALETTE - DARK THEME ====== */
+  --background-color: #121212;    /* Deep dark - main background */
+  --surface-color: #1e1e1e;       /* Dark gray - cards, dialogs, surfaces */
+  --border-color: #333333;        /* Medium gray - borders, dividers */
+  --text-color: #f0f0f0;          /* Off-white - primary text */
+  --text-secondary: #c0c0c0;      /* Light gray - secondary text */
+  --text-tertiary: #a0a0a0;       /* Medium gray - metadata */
+
+  /* ====== CONTENT CONTAINERS - DARK THEME ====== */
+  --message-bg: #1e1e1e;          /* Message container background */
+  --user-message-bg: #2a2a2a;     /* User message background */
+  --code-bg: #2d2d2d;             /* Code block background */
+
+  /* ====== STATES - DARK THEME ====== */
+  --error-color: #f56565;         /* Brighter red - errors */
+  --error-bg: #3b1818;            /* Dark red - error backgrounds */
+  --error-border: #e53e3e;        /* Medium red - error borders */
+  
+  --success-color: #68d391;       /* Brighter green - success */
+  --success-bg: #1c3829;          /* Dark green - success backgrounds */
+  --success-border: #38a169;      /* Medium green - success borders */
+  
+  --warning-color: #f6ad55;       /* Brighter orange - warnings */
+  --warning-bg: #3d2c14;          /* Dark orange - warning backgrounds */
+  --warning-border: #dd6b20;      /* Medium orange - warning borders */
+  
+  --info-color: #63b3ed;          /* Brighter blue - information */
+  --info-bg: #1a2e4f;             /* Dark blue - information backgrounds */
+  --info-border: #3182ce;         /* Medium blue - information borders */
+
+  /* ====== INTERACTION - DARK THEME ====== */
+  --focus-ring: rgba(91, 142, 255, 0.6); /* Focus indicators */
+  --overlay-bg: rgba(0, 0, 0, 0.8);      /* Modal overlays */
+  --shadow-color: rgba(0, 0, 0, 0.3);    /* Shadow base color */
+  --shadow-glow: 0 0 8px rgba(91, 142, 255, 0.2); /* Glow effect */
+
+  /* ====== RAINBOW GRADIENT COLORS ====== */
+  --rainbow-1: #ff0080;           /* Pink */
+  --rainbow-2: #ff8c00;           /* Orange */
+  --rainbow-3: #ffee00;           /* Yellow */
+  --rainbow-4: #00ff8c;           /* Green */
+  --rainbow-5: #00ffff;           /* Cyan */
+  --rainbow-6: #0080ff;           /* Blue */
+  --rainbow-7: #8000ff;           /* Purple */
+  --rainbow-8: #ff00ff;           /* Magenta */
+
+  /* ====== SPARKLE EFFECT VARIABLES ====== */
+  --sparkle-color: rgba(255, 255, 255, 0.8);
+  --sparkle-size: 2px;
+}
+
+/* ====== ACCESSIBILITY - HIGH CONTRAST THEME ====== */
+body.high-contrast {
+  --primary-color: #0066ff;       /* Vibrant blue - high contrast */
+  --primary-light: #0099ff;       /* Lighter blue */
+  --primary-dark: #0033cc;        /* Darker blue */
+  --primary-subtle: #000033;      /* Very dark blue */
+  
+  --background-color: #000000;    /* Pure black */
+  --surface-color: #121212;       /* Very dark gray */
+  --border-color: #ffffff;        /* Pure white borders */
+  --text-color: #ffffff;          /* Pure white text */
+  --text-secondary: #eeeeee;      /* Off-white */
+  --text-tertiary: #dddddd;       /* Light gray */
+  
+  --message-bg: #121212;          /* Very dark gray */
+  --user-message-bg: #1a1a1a;     /* Slightly lighter dark gray */
+  
+  /* Increase contrast for states */
+  --error-color: #ff0000;
+  --success-color: #00ff00;
+  --warning-color: #ffff00;
+  --info-color: #00ffff;
+}
+
+/* ====== GRADIENT MIXINS ====== */
+
+/* Rainbow gradient - horizontal */
+.gradient-rainbow-horizontal {
+  background: linear-gradient(90deg, 
+    var(--rainbow-1), 
+    var(--rainbow-2), 
+    var(--rainbow-3), 
+    var(--rainbow-4), 
+    var(--rainbow-5), 
+    var(--rainbow-6), 
+    var(--rainbow-7), 
+    var(--rainbow-8), 
+    var(--rainbow-1));
+  background-size: 200% 100%;
+}
+
+/* Rainbow gradient - vertical */
+.gradient-rainbow-vertical {
+  background: linear-gradient(180deg, 
+    var(--rainbow-1), 
+    var(--rainbow-3), 
+    var(--rainbow-5), 
+    var(--rainbow-7), 
+    var(--rainbow-1));
+  background-size: 100% 200%;
+}
+
+/* Blue gradient - horizontal */
+.gradient-blue-horizontal {
+  background: linear-gradient(90deg, 
+    var(--primary-dark), 
+    var(--primary-color), 
+    var(--primary-light), 
+    var(--primary-color), 
+    var(--primary-dark));
+  background-size: 200% 100%;
+}
+
+/* Surface gradient for cards - light theme */
+.gradient-surface-light {
+  background: linear-gradient(145deg, 
+    rgba(255, 255, 255, 1), 
+    rgba(248, 245, 240, 0.85));
+}
+
+/* Surface gradient for cards - dark theme */
+.gradient-surface-dark {
+  background: linear-gradient(145deg, 
+    rgba(30, 30, 30, 0.95), 
+    rgba(40, 40, 40, 0.85));
+} 

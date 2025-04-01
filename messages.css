@@ -1,0 +1,138 @@
+/*--------------------------------------
+ * Message Styles
+ *--------------------------------------*/
+.message-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  position: relative;
+}
+
+/* Message hover actions */
+.message-actions {
+  position: absolute;
+  top: var(--spacing-xs);
+  right: var(--spacing-xs);
+  display: none;
+  gap: var(--spacing-sm);
+  padding: 4px;
+  background-color: rgba(0, 0, 0, 0.03);
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.message-wrapper:hover .message-actions {
+  display: flex;
+}
+
+.copy-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--metadata-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.copy-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+.message {
+  margin: 10px 0;
+  padding: var(--spacing-md);
+  border-radius: 8px;
+  word-wrap: break-word;
+  font-size: 17px;
+  line-height: 1.8;
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.05));
+}
+
+.user-message {
+  background-color: var(--user-message-bg);
+  font-style: italic;
+  text-align: right;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  margin-left: var(--spacing-xl, 32px);
+  padding-right: calc(var(--spacing-md) * 2);
+}
+
+.bot-message {
+  background-color: var(--message-bg);
+  text-align: left;
+  letter-spacing: 0.2px;
+  font-weight: 400;
+  border-top-right-radius: 8px;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  margin-right: var(--spacing-xl, 32px);
+  min-height: 2em;
+}
+
+.message-metadata {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  font-size: 0.8em;
+  color: var(--metadata-color);
+}
+
+/* Model name display */
+.model-name {
+  font-size: 0.8em;
+  color: var(--metadata-color);
+  font-style: italic;
+}
+
+/* .model-name::after {
+  content: "|";
+  margin: 0 5px;
+  color: var(--metadata-color);
+} */
+
+/* Message states */
+.message.thinking, 
+.bot-message.thinking {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.bot-message.thinking {
+  background-color: #f5f5f5;
+}
+
+.message-content {
+  transition: all var(--transition-speed) ease-in-out;
+}
+
+.message-content:empty::after {
+  content: "Thinking...";
+  font-style: italic;
+  color: #666;
+}
+
+.error-message {
+  color: var(--error-color);
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-border);
+}
+
+/* Typing indicator */
+.typing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: var(--spacing-sm);
+}
+
+body.dark-theme .bot-message.thinking {
+  background-color: #333333;
+} 

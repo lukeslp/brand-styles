@@ -1,0 +1,15 @@
+/*--------------------------------------
+ * Code Display
+ *--------------------------------------*/
+pre {
+  background-color: var(--code-bg);
+  padding: var(--spacing-md);
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: var(--spacing-md) 0;
+}
+
+code {
+  font-family: var(--mono-font);
+  font-size: 14px;
+} 

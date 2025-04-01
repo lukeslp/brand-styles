@@ -1,0 +1,70 @@
+/*--------------------------------------
+ * Layout Components
+ *--------------------------------------*/
+.chat-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--message-bg);
+  padding: var(--spacing-xl);
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  border: 1px solid var(--border-color);
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.message-container {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.message-container::-webkit-scrollbar {
+  display: none;
+}
+
+.input-container {
+  padding-top: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  background-color: var(--background-color);
+  border-top: 1px solid var(--border-color);
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0; /* Removing gap as we're using margins on the input */
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: var(--spacing-lg);
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  border-bottom: none;
+  padding-top: var(--spacing-sm);
+}
+
+.header h1 {
+  font-size: 42px;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.header h3 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 500;
+}

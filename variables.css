@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+/*--------------------------------------
+ * Variables
+ *--------------------------------------*/
+:root {
+  /* Colors */
+  --primary-color: #2970df;
+  --secondary-color: #1a5bc5;
+  --background-color: #f8f5f0;
+  --message-bg: #fff;
+  --user-message-bg: #f9f7f3;
+  --border-color: #e0d9c8;
+  --text-color: #333;
+  --metadata-color: #94a3b8;
+  
+  /* Error states */
+  --error-color: #e53e3e;
+  --error-bg: #fff5f5;
+  --error-border: #fc8181;
+  
+  /* Code blocks */
+  --code-bg: #f6f8fa;
+  
+  /* Typography */
+  --base-font: 'Inter', 'Playfair Display', serif;
+  --mono-font: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  
+  /* Spacing */
+  --container-max-width: 800px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 20px;
+  --spacing-xl: 40px;
+  
+  /* Transitions */
+  --transition-speed: 0.2s;
+  
+  /* Z-index layers */
+  --z-index-toast: 1000;
+  --z-index-modal: 900;
+  --z-index-dropdown: 800;
+} 

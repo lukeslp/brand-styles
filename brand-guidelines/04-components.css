@@ -1,0 +1,529 @@
+/* ==========================================================================
+   BRAND COMPONENT SYSTEM
+   ========================================================================== */
+
+/**
+ * This file defines the styling for common UI components.
+ * - Buttons and interactive elements
+ * - Cards and containers
+ * - Message components
+ * - Form elements
+ * - Navigation and menus
+ * - Theme-specific component variants
+ */
+
+/* ====== BUTTONS ====== */
+
+/* Base button styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: var(--font-weight-medium);
+  font-family: var(--base-font);
+  transition: all var(--transition-speed) var(--ease-in-out);
+  cursor: pointer;
+  border: 1px solid transparent;
+  height: 40px;
+  min-width: 80px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Button variants */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-subtle);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-text {
+  background-color: transparent;
+  color: var(--text-color);
+  padding: 0.5rem;
+}
+
+.btn-text:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--primary-color);
+}
+
+/* Button sizes */
+.btn-lg {
+  height: 50px;
+  padding: 0.75rem 1.5rem;
+  font-size: var(--font-size-md);
+}
+
+.btn-sm {
+  height: 32px;
+  padding: 0.25rem 0.75rem;
+  font-size: var(--font-size-sm);
+}
+
+/* Button with icon */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-icon i,
+.btn-icon svg {
+  margin-right: 0.5rem;
+}
+
+.btn-icon-only {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon-only.btn-sm {
+  width: 32px;
+  height: 32px;
+}
+
+.btn-icon-only.btn-lg {
+  width: 50px;
+  height: 50px;
+}
+
+/* ====== CARDS ====== */
+
+.card {
+  background-color: var(--surface-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--shadow-color);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-speed) var(--ease-in-out);
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px var(--shadow-color);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+}
+
+.card-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+}
+
+.card-body {
+  margin-bottom: 0.5rem;
+}
+
+.card-footer {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.75rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Card variants */
+.card-primary {
+  border-left: 4px solid var(--primary-color);
+}
+
+.card-info {
+  border-left: 4px solid var(--info-color);
+}
+
+.card-success {
+  border-left: 4px solid var(--success-color);
+}
+
+.card-warning {
+  border-left: 4px solid var(--warning-color);
+}
+
+.card-error {
+  border-left: 4px solid var(--error-color);
+}
+
+/* ====== MESSAGE COMPONENTS ====== */
+
+/* Message container */
+.message-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+}
+
+/* Base message styles */
+.message {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.message:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Message variants */
+.user-message {
+  background-color: var(--user-message-bg);
+  border-left: 3px solid var(--text-secondary);
+  align-self: flex-end;
+  text-align: right;
+  max-width: 85%;
+}
+
+.ai-message {
+  background-color: var(--message-bg);
+  border-left: 3px solid var(--primary-color);
+  align-self: flex-start;
+  max-width: 85%;
+}
+
+/* Avatar within messages */
+.message-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 0.75rem;
+}
+
+.message-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Message metadata */
+.message-metadata {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.25rem;
+  color: var(--metadata-color);
+  font-size: var(--font-size-sm);
+}
+
+.message-time {
+  margin-left: 0.5rem;
+}
+
+/* Message content */
+.message-content {
+  line-height: var(--line-height-normal);
+}
+
+.message-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* System messages */
+.system-message {
+  background-color: var(--info-bg);
+  color: var(--info-color);
+  text-align: center;
+  padding: 0.75rem;
+  border-radius: 20px;
+  font-size: var(--font-size-sm);
+  max-width: 80%;
+  margin: 0.75rem auto;
+}
+
+/* Typing indicator */
+.typing-indicator {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  background-color: var(--message-bg);
+  border-radius: 20px;
+  margin-top: 0.5rem;
+}
+
+/* ====== FORM ELEMENTS ====== */
+
+/* Form group */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+/* Form labels */
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-color);
+}
+
+/* Text inputs */
+.form-input {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--text-color);
+  background-color: var(--surface-color);
+  background-clip: padding-box;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  transition: border-color var(--transition-speed) ease-in-out,
+              box-shadow var(--transition-speed) ease-in-out;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.form-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Textarea */
+.form-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Checkboxes and radio buttons */
+.form-checkbox,
+.form-radio {
+  margin-right: 0.5rem;
+}
+
+.checkbox-label,
+.radio-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+}
+
+/* Select dropdown */
+.form-select {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--text-color);
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' viewBox='0 0 8 4'%3E%3Cpath fill='%23333' d='M0 0h8L4 4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 8px 4px;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* Form validation states */
+.form-input.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--error-color);
+}
+
+.form-input.is-invalid:focus,
+.form-select.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.25);
+}
+
+.invalid-feedback {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: var(--font-size-sm);
+  color: var(--error-color);
+}
+
+/* Input with icon */
+.input-icon-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 1rem;
+  color: var(--text-tertiary);
+}
+
+.input-with-icon {
+  padding-left: 2.5rem;
+}
+
+/* ====== DARK THEME COMPONENT ADJUSTMENTS ====== */
+
+/* Dark theme button adjustments */
+body.dark-theme .btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+body.dark-theme .btn-primary:hover {
+  box-shadow: 0 0 12px rgba(91, 142, 255, 0.3);
+  transform: scale(1.05);
+}
+
+body.dark-theme .btn-secondary {
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-image: linear-gradient(90deg, 
+    var(--rainbow-1),
+    var(--rainbow-5),
+    var(--rainbow-8)) 1;
+  color: var(--text-color);
+}
+
+body.dark-theme .btn-secondary:hover {
+  transform: scale(1.05);
+  animation: rainbow-border 2s linear infinite;
+  border-image-slice: 1;
+  background-color: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 12px rgba(91, 142, 255, 0.2);
+}
+
+/* Dark theme input field styles */
+body.dark-theme .form-input,
+body.dark-theme .form-select {
+  background-color: #333333;
+  border-color: #444444;
+  color: #e0e0e0;
+}
+
+body.dark-theme .form-input:focus {
+  border: 1px solid transparent;
+  background-image: linear-gradient(#333333, #333333), 
+    linear-gradient(90deg, 
+      var(--rainbow-1), 
+      var(--rainbow-4), 
+      var(--rainbow-7));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+body.dark-theme .form-input::placeholder {
+  color: #999999;
+}
+
+/* Enhanced message styling for dark mode */
+body.dark-theme .message:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+body.dark-theme .ai-message {
+  background: linear-gradient(145deg, rgba(30, 30, 30, 0.95), rgba(40, 40, 40, 0.85));
+  border-left: 3px solid var(--primary-color);
+}
+
+/* Animated subtle border for AI messages in dark theme */
+body.dark-theme .ai-message:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, 
+      var(--rainbow-1), 
+      var(--rainbow-3), 
+      var(--rainbow-5), 
+      var(--rainbow-7), 
+      var(--rainbow-1));
+  background-size: 200% 100%;
+  animation: rainbow-border 6s linear infinite;
+  opacity: 0.5;
+}
+
+/* ====== ACCESSIBILITY ADJUSTMENTS ====== */
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  .message:hover,
+  .btn:hover {
+    transform: none;
+  }
+  
+  body.dark-theme .ai-message:after {
+    animation: none;
+  }
+}
+
+/* High contrast mode */
+body.high-contrast .btn,
+body.high-contrast .card,
+body.high-contrast .message,
+body.high-contrast .form-input,
+body.high-contrast .form-select {
+  border-width: 2px;
+}
+
+body.high-contrast .form-input:focus,
+body.high-contrast .form-select:focus,
+body.high-contrast .btn:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+} 

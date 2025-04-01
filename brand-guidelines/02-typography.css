@@ -1,0 +1,320 @@
+/* ==========================================================================
+   BRAND TYPOGRAPHY SYSTEM
+   ========================================================================== */
+
+/**
+ * This file defines the complete typography system for the brand.
+ * - Font families and imports
+ * - Type scale with responsive adjustments
+ * - Text styles for different contexts
+ * - Typography utilities
+ */
+
+/* ====== FONT IMPORTS ====== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* ====== FONT FAMILIES ====== */
+  --base-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --display-font: 'Playfair Display', Georgia, serif;
+  --mono-font: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  
+  /* ====== FONT WEIGHTS ====== */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* ====== TYPE SCALE (modular scale with ratio 1.2) ====== */
+  --font-size-xs: 0.694rem;     /* 11.1px */
+  --font-size-sm: 0.833rem;     /* 13.3px */
+  --font-size-base: 1rem;       /* 16px - Base size */
+  --font-size-md: 1.2rem;       /* 19.2px */
+  --font-size-lg: 1.44rem;      /* 23px */
+  --font-size-xl: 1.728rem;     /* 27.6px */
+  --font-size-2xl: 2.074rem;    /* 33.2px */
+  --font-size-3xl: 2.488rem;    /* 39.8px */
+  --font-size-4xl: 2.986rem;    /* 47.8px */
+  
+  /* ====== LINE HEIGHTS ====== */
+  --line-height-tight: 1.1;     /* Headings */
+  --line-height-normal: 1.5;    /* Body text */
+  --line-height-loose: 1.8;     /* Extended reading text */
+  --line-height-code: 1.6;      /* Code blocks */
+  
+  /* ====== LETTER SPACING ====== */
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.1em;
+}
+
+/* ====== TEXT STYLES ====== */
+
+/* Headings */
+.heading-1, h1 {
+  font-family: var(--display-font);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  margin-bottom: 0.8em;
+}
+
+.heading-2, h2 {
+  font-family: var(--display-font);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  margin-bottom: 0.7em;
+}
+
+.heading-3, h3 {
+  font-family: var(--display-font);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  margin-bottom: 0.6em;
+}
+
+.heading-4, h4 {
+  font-family: var(--base-font);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  margin-bottom: 0.5em;
+}
+
+.heading-5, h5 {
+  font-family: var(--base-font);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  margin-bottom: 0.5em;
+}
+
+.heading-6, h6 {
+  font-family: var(--base-font);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  margin-bottom: 0.5em;
+}
+
+/* Body text */
+.text-base, p {
+  font-family: var(--base-font);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  margin-bottom: 1em;
+}
+
+.text-lead {
+  font-family: var(--base-font);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  margin-bottom: 1.2em;
+}
+
+.text-small {
+  font-family: var(--base-font);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+}
+
+.text-xs {
+  font-family: var(--base-font);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+}
+
+/* Code text */
+.text-code, code, pre {
+  font-family: var(--mono-font);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-code);
+}
+
+/* Display text (for hero sections, large headings) */
+.text-display {
+  font-family: var(--display-font);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+/* ====== TYPOGRAPHY UTILITIES ====== */
+
+/* Font weights */
+.font-light {
+  font-weight: var(--font-weight-light);
+}
+
+.font-regular {
+  font-weight: var(--font-weight-regular);
+}
+
+.font-medium {
+  font-weight: var(--font-weight-medium);
+}
+
+.font-semibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+.font-bold {
+  font-weight: var(--font-weight-bold);
+}
+
+/* Text alignment */
+.text-left {
+  text-align: left;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-justify {
+  text-align: justify;
+}
+
+/* Text transforms */
+.text-uppercase {
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+}
+
+.text-lowercase {
+  text-transform: lowercase;
+}
+
+.text-capitalize {
+  text-transform: capitalize;
+}
+
+/* Text overflow */
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-wrap {
+  white-space: normal;
+}
+
+.text-nowrap {
+  white-space: nowrap;
+}
+
+/* Text decoration */
+.text-underline {
+  text-decoration: underline;
+}
+
+.text-line-through {
+  text-decoration: line-through;
+}
+
+.text-no-decoration {
+  text-decoration: none;
+}
+
+/* Letter spacing */
+.tracking-tight {
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.tracking-normal {
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+.tracking-wide {
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.tracking-wider {
+  letter-spacing: var(--letter-spacing-wider);
+}
+
+.tracking-widest {
+  letter-spacing: var(--letter-spacing-widest);
+}
+
+/* ====== RESPONSIVE TYPOGRAPHY ====== */
+@media screen and (max-width: 768px) {
+  :root {
+    /* Scale down on smaller screens */
+    --font-size-4xl: 2.488rem;   /* 39.8px */
+    --font-size-3xl: 2.074rem;   /* 33.2px */
+    --font-size-2xl: 1.728rem;   /* 27.6px */
+    --font-size-xl: 1.44rem;     /* 23px */
+    --font-size-lg: 1.2rem;      /* 19.2px */
+    --font-size-md: 1.1rem;      /* 17.6px */
+  }
+}
+
+@media screen and (max-width: 480px) {
+  :root {
+    /* Further scale down on mobile */
+    --font-size-4xl: 2.074rem;   /* 33.2px */
+    --font-size-3xl: 1.728rem;   /* 27.6px */
+    --font-size-2xl: 1.44rem;    /* 23px */
+    --font-size-xl: 1.2rem;      /* 19.2px */
+    --font-size-lg: 1.1rem;      /* 17.6px */
+    --font-size-md: 1rem;        /* 16px */
+  }
+}
+
+/* ====== DARK THEME TYPOGRAPHY ADJUSTMENTS ====== */
+body.dark-theme {
+  /* Slightly adjust typography for dark theme to improve readability */
+  --font-weight-regular: 300;    /* Lighter base font weight for dark mode */
+  --font-weight-medium: 400;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 600;       /* Less bold for better readability on dark */
+  
+  /* Slightly looser line height for better readability in dark mode */
+  --line-height-normal: 1.6;
+}
+
+/* ====== ACCESSIBILITY TYPOGRAPHY ADJUSTMENTS ====== */
+body.high-contrast {
+  /* Increase font weight for better visibility */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Slightly looser line height */
+  --line-height-normal: 1.7;
+  --line-height-loose: 2.0;
+}
+
+/* ====== PRINT STYLES ====== */
+@media print {
+  :root {
+    /* Optimize for print */
+    --font-size-base: 12pt;
+    --line-height-normal: 1.4;
+  }
+  
+  /* Remove underlines from links for print */
+  a {
+    text-decoration: none;
+  }
+} 

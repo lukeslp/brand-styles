@@ -1,0 +1,71 @@
+/*--------------------------------------
+ * Base Styles
+ *--------------------------------------*/
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  width: 100%;
+  position: fixed;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  font-family: var(--base-font);
+  background: var(--background-color);
+  padding: var(--spacing-sm);
+  color: var(--text-color);
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Accessibility */
+:focus {
+  border-color: var(--primary-color);
+  background-image: linear-gradient(#262626, #262626), 
+    linear-gradient(90deg, 
+      var(--rainbow-1), 
+      var(--rainbow-2), 
+      var(--rainbow-3), 
+      var(--rainbow-4), 
+      var(--rainbow-5), 
+      var(--rainbow-6), 
+      var(--rainbow-7), 
+      var(--rainbow-8), 
+      var(--rainbow-1));
+  animation: rainbow-border 2s linear infinite;
+}
+/* #messageInput:focus {
+  border-color: var(--primary-color);
+  background-image: linear-gradient(#262626, #262626), 
+    linear-gradient(90deg, 
+      var(--rainbow-1), 
+      var(--rainbow-2), 
+      var(--rainbow-3), 
+      var(--rainbow-4), 
+      var(--rainbow-5), 
+      var(--rainbow-6), 
+      var(--rainbow-7), 
+      var(--rainbow-8), 
+      var(--rainbow-1));
+  animation: rainbow-border 2s linear infinite;
+} */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+} 

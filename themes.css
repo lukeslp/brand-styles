@@ -1,0 +1,339 @@
+/*--------------------------------------
+ * Theme Variations
+ *--------------------------------------*/
+
+/* Dark theme - can be toggled with a class on the body */
+body.dark-theme {
+  /* Enhanced colors for a more fun, sparkly dark theme */
+  --primary-color: #5b8eff; /* Brighter blue for dark theme buttons */
+  --secondary-color: #3a7ae0; /* Slightly brighter blue for hover */
+  --background-color: #121212; /* Matching Anthropic's dark background */
+  --message-bg: #1e1e1e;
+  --user-message-bg: #2a2a2a;
+  --border-color: #333333;
+  --text-color: #f0f0f0;
+  --metadata-color: #a0a0a0;
+  --code-bg: #2d2d2d;
+  
+  /* Rainbow gradient colors for fun effects */
+  --rainbow-1: #ff0080; /* Pink */
+  --rainbow-2: #ff8c00; /* Orange */
+  --rainbow-3: #ffee00; /* Yellow */
+  --rainbow-4: #00ff8c; /* Green */
+  --rainbow-5: #00ffff; /* Cyan */
+  --rainbow-6: #0080ff; /* Blue */
+  --rainbow-7: #8000ff; /* Purple */
+  --rainbow-8: #ff00ff; /* Magenta */
+  
+  /* Sparkle effect variables */
+  --sparkle-color: rgba(255, 255, 255, 0.8);
+  --sparkle-size: 2px;
+  
+  /* Enhanced shadow for depth */
+  --shadow-glow: 0 0 8px rgba(91, 142, 255, 0.2);
+}
+
+/* Dark theme input text styles */
+body.dark-theme #messageInput {
+  color: #e0e0e0;
+  background-color: #333333;
+  border-color: #444444;
+  box-shadow: var(--shadow-glow);
+  transition: all 0.3s ease;
+  border-radius: 6px;
+  height: 50px;
+}
+
+body.dark-theme #messageInput:focus {
+  border: 1px solid transparent;
+  background-image: linear-gradient(#333333, #333333), 
+    linear-gradient(90deg, 
+      var(--rainbow-1), 
+      var(--rainbow-2), 
+      var(--rainbow-3), 
+      var(--rainbow-4), 
+      var(--rainbow-5), 
+      var(--rainbow-6), 
+      var(--rainbow-7), 
+      var(--rainbow-8), 
+      var(--rainbow-1));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 200% 100%;
+  animation: rainbow-border 4s linear infinite;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+
+}
+
+body.dark-theme #messageInput::placeholder {
+  color: #999999;
+}
+
+/* Dark theme message enhancements */
+body.dark-theme .message {
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+body.dark-theme .message:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+body.dark-theme .ai-message {
+  background: linear-gradient(145deg, rgba(30, 30, 30, 0.95), rgba(40, 40, 40, 0.85));
+  border-left: 3px solid var(--primary-color);
+}
+
+/* Animated subtle border for AI messages in dark theme */
+body.dark-theme .ai-message:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, 
+      var(--rainbow-1), 
+      var(--rainbow-2), 
+      var(--rainbow-3), 
+      var(--rainbow-4), 
+      var(--rainbow-5), 
+      var(--rainbow-6), 
+      var(--rainbow-7), 
+      var(--rainbow-8), 
+      var(--rainbow-1));
+  background-size: 200% 100%;
+  animation: rainbow-border 6s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes rainbow-border {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Rainbow gradient border for the chat container in dark mode */
+body.dark-theme .chat-container {
+  position: relative;
+  border: none;
+  border-radius: 10px;
+}
+
+body.dark-theme .chat-container::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  top: 0;
+  right: 0;
+  border: 1px solid transparent;
+  background: linear-gradient(90deg, 
+      var(--rainbow-1), 
+      var(--rainbow-2), 
+      var(--rainbow-3), 
+      var(--rainbow-4), 
+      var(--rainbow-5), 
+      var(--rainbow-6), 
+      var(--rainbow-7), 
+      var(--rainbow-8), 
+      var(--rainbow-1)) border-box;
+  background-size: 200% 100%;
+  animation: rainbow-border 10s linear infinite;
+  border-radius: inherit;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Rainbow gradient text for assistant name in dark mode */
+body.dark-theme .header h1 {
+  background: linear-gradient(90deg, 
+      var(--rainbow-1), 
+      var(--rainbow-2), 
+      var(--rainbow-3), 
+      var(--rainbow-4), 
+      var(--rainbow-5), 
+      var(--rainbow-6), 
+      var(--rainbow-7), 
+      var(--rainbow-8), 
+      var(--rainbow-1));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow-border 8s linear infinite;
+}
+
+/* Rainbow gradient border for send and action buttons in dark mode */
+body.dark-theme #sendButton,
+body.dark-theme #actionButton {
+  position: relative;
+  background-color: #333333;
+  border: 1px dotted transparent;
+  /* background-image: linear-gradient(#1e1e1e, #1e1e1e), 
+    linear-gradient(90deg, 
+      var(--rainbow-1), 
+      var(--rainbow-2), 
+      var(--rainbow-3), 
+      var(--rainbow-4), 
+      var(--rainbow-5), 
+      var(--rainbow-6), 
+      var(--rainbow-7), 
+      var(--rainbow-8), 
+      var(--rainbow-1)); */
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 200% 100%;
+  height: 50px;
+  border-radius: 6px;
+  /* animation: rainbow-border 8s linear infinite; */
+  /* box-shadow: 0 0 8px rgba(255, 255, 255, 0.1); */
+}
+
+body.dark-theme #sendButton:hover,
+body.dark-theme #actionButton:hover {
+  background-color: #333333;
+
+  background-image: linear-gradient(#262626, #262626), 
+    linear-gradient(90deg, 
+      var(--rainbow-1), 
+      var(--rainbow-2), 
+      var(--rainbow-3), 
+      var(--rainbow-4), 
+      var(--rainbow-5), 
+      var(--rainbow-6), 
+      var(--rainbow-7), 
+      var(--rainbow-8), 
+      var(--rainbow-1));
+  animation: rainbow-border 2s linear infinite;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+  transform: scale(1.08);
+}
+
+/* Dark theme dropdown styling */
+body.dark-theme .action-dropdown {
+  background-color: #262626;
+  border-color: #333;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-theme .action-dropdown a {
+  color: #f0f0f0;
+}
+
+body.dark-theme .action-dropdown a:hover {
+  background-color: #333;
+}
+
+body.dark-theme .action-dropdown a i {
+  color: var(--rainbow-5);
+}
+
+/* Accessibility: respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  body.dark-theme .ai-message:after,
+  body.dark-theme .chat-container::after,
+  body.dark-theme .header h1,
+  body.dark-theme #sendButton,
+  body.dark-theme #actionButton,
+  body.dark-theme #messageInput:focus {
+    animation: none;
+    background-position: 0% 0;
+  }
+}
+
+/* High contrast theme for accessibility */
+body.high-contrast {
+  --primary-color: #000000;
+  --secondary-color: #333333;
+  --background-color: #ffffff;
+  --message-bg: #ffffff;
+  --user-message-bg: #eeeeee;
+  --border-color: #000000;
+  --text-color: #000000;
+  --metadata-color: #333333;
+  --code-bg: #dddddd;
+}
+
+/* Large text theme for accessibility */
+body.large-text {
+  font-size: 120%;
+  line-height: 1.5;
+}
+
+/* Theme toggle functionality classes */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: var(--z-index-dropdown);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+/* Switch styling */
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "☀️";
+  height: 18px;
+  width: 18px;
+  left: 4px;
+  bottom: 3px;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background: linear-gradient(90deg, var(--rainbow-6), var(--rainbow-7));
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--primary-color);
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+  content: "🌙";
+  background-color: #121212;
+  color: white;
+}
+
+body.dark-theme .slider {
+  background: linear-gradient(90deg, var(--rainbow-7), var(--rainbow-8));
+} 

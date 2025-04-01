@@ -1,0 +1,36 @@
+/*--------------------------------------
+ * Slate Chat Application Styles
+ * A unified UX for multiple chat providers
+ *--------------------------------------*/
+
+/* CSS Structure Index:
+ * 1. variables.css - CSS variables and themes
+ * 2. base.css - Base element styling and accessibility
+ * 3. layout.css - Layout containers and structure
+ * 4. messages.css - Message styling and states
+ * 5. forms.css - Form elements and inputs
+ * 6. code.css - Code block styling
+ * 7. components.css - UI components like toasts
+ * 8. utilities.css - Utility classes
+ * 9. animations.css - Animations and transitions
+ * 10. themes.css - Theme variations
+ * 11. responsive.css - Media queries and responsive design
+ */
+
+/* Note: This modular CSS structure replaces the previous monolithic styles.css file.
+ * All styles have been separated into logical modules for improved maintainability
+ * and scalability. To revert back, use the original styles.css instead of this index.
+ */
+
+/* Import all CSS modules */
+@import 'variables.css';
+@import 'base.css';
+@import 'layout.css';
+@import 'messages.css';
+@import 'forms.css';
+@import 'code.css';
+@import 'components.css';
+@import 'utilities.css';
+@import 'animations.css';
+@import 'themes.css';
+@import 'responsive.css'; 
