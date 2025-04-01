@@ -112,7 +112,7 @@ body.dark-theme {
   --sparkle-size: 2px;
 }
 
-/* ====== ACCESSIBILITY - HIGH CONTRAST THEME ====== */
+/* ====== HIGH CONTRAST THEME FOR ACCESSIBILITY ====== */
 body.high-contrast {
   --primary-color: #0066ff;       /* Vibrant blue - high contrast */
   --primary-light: #0099ff;       /* Lighter blue */
@@ -134,6 +134,12 @@ body.high-contrast {
   --success-color: #00ff00;
   --warning-color: #ffff00;
   --info-color: #00ffff;
+}
+
+/* ====== LARGE TEXT THEME FOR ACCESSIBILITY ====== */
+body.large-text {
+  font-size: 120%;
+  line-height: 1.5;
 }
 
 /* ====== GRADIENT MIXINS ====== */
@@ -187,4 +193,77 @@ body.high-contrast {
   background: linear-gradient(145deg, 
     rgba(30, 30, 30, 0.95), 
     rgba(40, 40, 40, 0.85));
+}
+
+/* ====== THEME TOGGLE FUNCTIONALITY ====== */
+
+/* Switch styling */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: var(--z-index-dropdown);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "☀️";
+  height: 18px;
+  width: 18px;
+  left: 4px;
+  bottom: 3px;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background: linear-gradient(90deg, var(--rainbow-6), var(--rainbow-7));
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--primary-color);
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+  content: "🌙";
+  background-color: #121212;
+  color: white;
+}
+
+body.dark-theme .slider {
+  background: linear-gradient(90deg, var(--rainbow-7), var(--rainbow-8));
 } 

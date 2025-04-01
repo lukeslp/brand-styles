@@ -526,4 +526,31 @@ body.high-contrast .form-select:focus,
 body.high-contrast .btn:focus {
   outline: 2px solid var(--primary-color);
   outline-offset: 2px;
+}
+
+/* Focus states for all elements */
+:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+/* Rainbow focus effect from base.css */
+body.dark-theme :focus {
+  border-color: var(--primary-color);
+  background-image: linear-gradient(#262626, #262626), 
+    linear-gradient(90deg, 
+      var(--rainbow-1), 
+      var(--rainbow-2), 
+      var(--rainbow-3), 
+      var(--rainbow-4), 
+      var(--rainbow-5), 
+      var(--rainbow-6), 
+      var(--rainbow-7), 
+      var(--rainbow-8), 
+      var(--rainbow-1));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 200% 100%;
+  animation: rainbow-border 2s linear infinite;
 } 

@@ -1,0 +1,364 @@
+/* ==========================================================================
+   BRAND ACCESSIBILITY SYSTEM
+   ========================================================================== */
+
+/**
+ * This file defines accessibility standards and styles for the brand.
+ * - Screen reader utilities
+ * - Focus styles
+ * - Reduced motion preferences
+ * - High contrast theme
+ * - Large text theme
+ * - Keyboard navigation
+ */
+
+/* ====== SCREEN READER UTILITIES ====== */
+
+/* Hide content visually while keeping it accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Make screen reader content visible on focus (for skip links) */
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sr-only-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* ====== FOCUS STYLES ====== */
+
+/* Base focus styles for all interactive elements */
+:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Enhanced focus styles for dark theme */
+body.dark-theme :focus {
+  border-color: var(--primary-color);
+  background-image: linear-gradient(#262626, #262626), 
+    linear-gradient(90deg, 
+      var(--rainbow-1), 
+      var(--rainbow-2), 
+      var(--rainbow-3), 
+      var(--rainbow-4), 
+      var(--rainbow-5), 
+      var(--rainbow-6), 
+      var(--rainbow-7), 
+      var(--rainbow-8), 
+      var(--rainbow-1));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 200% 100%;
+  animation: rainbow-border 2s linear infinite;
+  outline: none;
+}
+
+/* High contrast focus style */
+body.high-contrast :focus {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ====== SKIP LINKS ====== */
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--primary-color);
+  color: white;
+  padding: 8px;
+  z-index: var(--z-index-toast);
+  transition: top 0.2s ease-in-out;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ====== REDUCED MOTION ====== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .animate-rainbow-border,
+  .animate-rainbow-border-slow,
+  .animate-rainbow-border-fast,
+  body.dark-theme .glow-on-hover:hover,
+  body.dark-theme .ai-message:after,
+  body.dark-theme .chat-container::after,
+  body.dark-theme .header h1,
+  body.dark-theme #sendButton:hover,
+  body.dark-theme #actionButton:hover,
+  body.dark-theme #messageInput:focus,
+  body.dark-theme :focus {
+    animation: none !important;
+    transition: none !important;
+    background-position: 0% 0 !important;
+  }
+  
+  .fade-in,
+  .slide-in-top,
+  .slide-in-bottom,
+  .slide-in-left,
+  .slide-in-right,
+  .scale-in,
+  .fade-out,
+  .slide-out-top,
+  .slide-out-bottom,
+  .pulse,
+  .bounce,
+  .shake,
+  .spin {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ====== HIGH CONTRAST THEME ====== */
+
+body.high-contrast {
+  /* High contrast overrides defined in color-system.css */
+  
+  /* Additional high contrast styles for interactive elements */
+  --focus-ring: rgba(255, 255, 255, 0.9);
+}
+
+/* Ensure all interactive elements have sufficient contrast */
+body.high-contrast .btn,
+body.high-contrast .form-input,
+body.high-contrast .form-select,
+body.high-contrast .message,
+body.high-contrast a {
+  border: 1px solid #ffffff;
+}
+
+body.high-contrast .btn:hover,
+body.high-contrast .form-input:focus,
+body.high-contrast a:hover,
+body.high-contrast a:focus {
+  border: 2px solid #ffffff;
+  outline: 1px solid #000000;
+}
+
+/* ====== LARGE TEXT THEME ====== */
+
+body.large-text {
+  font-size: 120%;
+  line-height: 1.5;
+}
+
+body.large-text .btn,
+body.large-text .form-input,
+body.large-text .form-select {
+  padding: calc(var(--spacing-sm) * 1.2) calc(var(--spacing-md) * 1.2);
+}
+
+body.large-text .message {
+  padding: calc(var(--spacing-md) * 1.2);
+}
+
+/* ====== KEYBOARD NAVIGATION ====== */
+
+/* Enhance visibility for keyboard focus */
+body.keyboard-nav :focus {
+  outline: 3px solid var(--primary-color) !important;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+body.keyboard-nav.dark-theme :focus {
+  outline: 3px solid var(--rainbow-5) !important;
+}
+
+body.keyboard-nav.high-contrast :focus {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px black;
+}
+
+/* JavaScript to detect keyboard navigation
+ * Add this to your JS:
+ * 
+ * document.addEventListener('keydown', function(e) {
+ *   if (e.key === 'Tab') {
+ *     document.body.classList.add('keyboard-nav');
+ *   }
+ * });
+ * 
+ * document.addEventListener('mousedown', function() {
+ *   document.body.classList.remove('keyboard-nav');
+ * });
+ */
+
+/* ====== ARIA ENHANCEMENTS ====== */
+
+/* Ensure ARIA landmarks have proper styling */
+[role="banner"],
+[role="navigation"],
+[role="main"],
+[role="contentinfo"],
+[role="complementary"],
+[role="search"] {
+  display: block;
+}
+
+/* Style for aria-invalid elements */
+[aria-invalid="true"] {
+  border-color: var(--error-color) !important;
+}
+
+/* Style for elements that are currently loading */
+[aria-busy="true"] {
+  cursor: progress;
+  position: relative;
+}
+
+[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, 
+    var(--primary-color),
+    var(--primary-light),
+    var(--primary-color));
+  background-size: 200% 100%;
+  animation: rainbow-border 2s linear infinite;
+  z-index: 1;
+}
+
+/* Style for expanded/collapsed content */
+[aria-expanded="true"] [aria-hidden="false"] {
+  display: block;
+}
+
+[aria-expanded="false"] [aria-hidden="true"] {
+  display: none;
+}
+
+/* ====== COLOR CONTRAST UTILITIES ====== */
+
+/* Ensure text has sufficient contrast against its background */
+.ensure-contrast {
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+.ensure-contrast-light {
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+/* ====== PRINT ACCESSIBILITY ====== */
+
+@media print {
+  /* Ensure print contrast */
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  /* Ensure links are readable */
+  a {
+    color: black !important;
+    text-decoration: underline !important;
+  }
+  
+  /* Display the URL after links */
+  a[href]:after {
+    content: " (" attr(href) ")";
+  }
+  
+  /* Ensure proper spacing for print */
+  .message,
+  .card,
+  .btn {
+    border: 1px solid #000 !important;
+    margin-bottom: var(--spacing-md) !important;
+  }
+}
+
+/* ====== ADDITIONAL ACCESSIBILITY SNIPPETS ====== */
+
+/* Accessible Tooltip */
+/* Use this utility to create accessible tooltips */
+.tooltip {
+  position: relative;
+  cursor: help;
+}
+
+.tooltip .tooltip-text {
+  visibility: hidden;
+  width: 120px;
+  background-color: var(--primary-color);
+  color: #fff;
+  text-align: center;
+  padding: 5px;
+  border-radius: 4px;
+  position: absolute;
+  z-index: 10;
+  bottom: 125%; /* Above the element */
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltip:focus .tooltip-text,
+.tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Accessible Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+/* Accessible Skip Link Enhancement */
+.skip-link:focus {
+  outline: 3px dashed var(--primary-color);
+} 

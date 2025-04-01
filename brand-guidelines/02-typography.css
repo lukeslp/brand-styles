@@ -49,6 +49,16 @@
   --letter-spacing-wide: 0.025em;
   --letter-spacing-wider: 0.05em;
   --letter-spacing-widest: 0.1em;
+
+  /* Font families */
+  --font-base: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  
+  /* Alternative accessible font options */
+  --font-open-sans: 'Open Sans', var(--font-base);
+  --font-open-inclusive: 'Open Inclusive', var(--font-base);
+  --font-open-dyslexic: 'Open Dyslexic', var(--font-base);
 }
 
 /* ====== TEXT STYLES ====== */
@@ -317,4 +327,57 @@ body.high-contrast {
   a {
     text-decoration: none;
   }
+}
+
+/* ====== ACCESSIBLE FONT ALTERNATIVES ====== */
+
+/* Apply Open Sans as base font */
+.font-open-sans {
+  font-family: var(--font-open-sans);
+}
+
+/* Apply Open Inclusive as base font */
+.font-open-inclusive {
+  font-family: var(--font-open-inclusive);
+}
+
+/* Apply Open Dyslexic as base font - specialized for dyslexic users */
+.font-open-dyslexic {
+  font-family: var(--font-open-dyslexic);
+  letter-spacing: 0.05em; /* Enhanced letter spacing for dyslexic users */
+  word-spacing: 0.1em; /* Enhanced word spacing for dyslexic users */
+  line-height: 1.5; /* Increased line height for better readability */
+}
+
+/* Body class for applying fonts site-wide */
+body.font-open-sans {
+  font-family: var(--font-open-sans);
+}
+
+body.font-open-inclusive {
+  font-family: var(--font-open-inclusive);
+}
+
+body.font-open-dyslexic {
+  font-family: var(--font-open-dyslexic);
+  letter-spacing: 0.05em;
+  word-spacing: 0.1em;
+  line-height: 1.5;
+}
+
+/* Additional adjustments for dyslexic users */
+body.font-open-dyslexic .h1,
+body.font-open-dyslexic .h2,
+body.font-open-dyslexic .h3,
+body.font-open-dyslexic .h4,
+body.font-open-dyslexic .h5,
+body.font-open-dyslexic .h6,
+body.font-open-dyslexic h1,
+body.font-open-dyslexic h2,
+body.font-open-dyslexic h3,
+body.font-open-dyslexic h4,
+body.font-open-dyslexic h5,
+body.font-open-dyslexic h6 {
+  font-family: var(--font-open-dyslexic);
+  margin-bottom: 0.7em; /* More space after headings */
 } 
