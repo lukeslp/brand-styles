@@ -3,18 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brand Style Guide</title>
+  <title>Unified Brand Style Guide</title>
   
-  <!-- Import brand stylesheets -->
-  <link rel="stylesheet" href="01-color-system.css">
-  <link rel="stylesheet" href="02-typography.css">
-  <link rel="stylesheet" href="03-animations.css">
-  <link rel="stylesheet" href="04-components.css">
-  <link rel="stylesheet" href="05-layout.css">
-  <link rel="stylesheet" href="06-utilities.css">
-  
-  <!-- Import fonts -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap">
+  <!-- Import unified brand reference stylesheet -->
+  <link rel="stylesheet" href="../brand-reference.css">
   
   <style>
     /* Demo-specific styles */
@@ -27,25 +19,36 @@
     .color-swatch {
       width: 100%;
       height: 80px;
-      border-radius: 8px;
+      border-radius: var(--border-radius-lg);
       margin-bottom: var(--spacing-sm);
       display: flex;
       align-items: center;
       justify-content: center;
       color: white;
       font-weight: var(--font-weight-medium);
+      transition: transform var(--transition-speed) var(--ease-in-out);
+    }
+    
+    .color-swatch:hover {
+      transform: scale(1.02);
     }
     
     .dark-text {
-      color: var(--text-color);
+      color: var(--text-color) !important;
     }
     
     .animation-demo {
       padding: var(--spacing-lg);
       border: 1px solid var(--border-color);
-      border-radius: 8px;
+      border-radius: var(--border-radius-lg);
       margin-bottom: var(--spacing-lg);
       text-align: center;
+      background-color: var(--surface-color);
+      transition: all var(--transition-speed) var(--ease-in-out);
+    }
+    
+    .animation-demo:hover {
+      box-shadow: var(--shadow-md);
     }
     
     .demo-element {
@@ -53,15 +56,17 @@
       height: 100px;
       background-color: var(--primary-color);
       margin: 0 auto;
-      border-radius: 8px;
+      border-radius: var(--border-radius-lg);
+      transition: all var(--transition-speed) var(--ease-in-out);
     }
     
     .interactive-demo {
       margin-top: var(--spacing-lg);
       padding: var(--spacing-lg);
       background-color: var(--surface-color);
-      border-radius: 8px;
-      box-shadow: 0 2px 8px var(--shadow-color);
+      border-radius: var(--border-radius-lg);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
     }
     
     .theme-toggle {
@@ -69,269 +74,369 @@
       top: 20px;
       right: 20px;
       z-index: var(--z-index-tooltip);
+      display: flex;
+      gap: var(--spacing-sm);
+      flex-wrap: wrap;
+    }
+    
+    .theme-btn {
+      padding: var(--spacing-xs) var(--spacing-sm);
+      font-size: var(--font-size-sm);
+      border-radius: var(--border-radius);
+      border: 1px solid var(--border-color);
+      background: var(--surface-color);
+      color: var(--text-color);
+      cursor: pointer;
+      transition: all var(--transition-speed) var(--ease-in-out);
+    }
+    
+    .theme-btn:hover {
+      background: var(--primary-color);
+      color: var(--surface-color);
+      transform: translateY(-1px);
+    }
+    
+    .theme-btn.active {
+      background: var(--primary-color);
+      color: var(--surface-color);
+    }
+    
+    .chat-container {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      max-width: 600px;
+      margin: var(--spacing-lg) auto;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .header {
+      background: var(--primary-color);
+      color: var(--surface-color);
+      padding: var(--spacing-md);
+      text-align: center;
+    }
+    
+    .header h1 {
+      margin: 0;
+      font-size: var(--font-size-lg);
+    }
+    
+    .chat-messages {
+      height: 300px;
+      overflow-y: auto;
+      padding: var(--spacing-md);
+      background: var(--background-color);
+    }
+    
+    .message {
+      margin-bottom: var(--spacing-md);
+      position: relative;
+    }
+    
+    .message-metadata {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-xs);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+    
+    .message-content {
+      background: var(--surface-color);
+      padding: var(--spacing-sm);
+      border-radius: var(--border-radius);
+      border: 1px solid var(--border-color);
+    }
+    
+    .user-message .message-content {
+      background: var(--primary-subtle);
+      margin-left: var(--spacing-xl);
+    }
+    
+    .ai-message .message-content {
+      background: var(--surface-color);
+      margin-right: var(--spacing-xl);
+    }
+    
+    .system-message {
+      background: var(--info-light);
+      color: var(--info-color);
+      padding: var(--spacing-sm);
+      border-radius: var(--border-radius);
+      text-align: center;
+      font-size: var(--font-size-sm);
+      margin: var(--spacing-sm) 0;
+    }
+    
+    .input-container {
+      display: flex;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-md);
+      background: var(--surface-color);
+      border-top: 1px solid var(--border-color);
+    }
+    
+    .input-container input {
+      flex: 1;
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--spacing-lg);
+      margin: var(--spacing-lg) 0;
+    }
+    
+    .feature-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-lg);
+      padding: var(--spacing-lg);
+      text-align: center;
+      transition: all var(--transition-speed) var(--ease-in-out);
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .feature-icon {
+      font-size: var(--font-size-3xl);
+      margin-bottom: var(--spacing-md);
+    }
+    
+    pre {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: var(--spacing-md);
+      overflow-x: auto;
     }
   </style>
 </head>
 <body>
-  <!-- Theme toggle -->
+  <!-- Theme controls -->
   <div class="theme-toggle">
-    <button id="themeToggle" class="btn btn-primary">Toggle Dark Theme</button>
+    <button id="darkTheme" class="theme-btn">🌙 Dark</button>
+    <button id="highContrast" class="theme-btn">🔍 High Contrast</button>
+    <button id="largeText" class="theme-btn">🔤 Large Text</button>
+    <button id="dyslexicFont" class="theme-btn">📖 Dyslexic Font</button>
   </div>
 
-  <div class="container my-xl">
-    <header class="demo-section">
-      <h1 class="text-display mb-md">Brand Style Guide</h1>
-      <p class="text-lead">This page showcases the key elements of our brand visual identity system.</p>
+  <div class="container my-5">
+    <!-- Header -->
+    <header class="demo-section text-center">
+      <h1 class="text-display mb-3">Unified Brand Style Guide</h1>
+      <p class="text-lead">Comprehensive design system showcasing the optimized brand reference CSS</p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3 class="heading-4">Complete Theming</h3>
+          <p>Light, dark, high-contrast, and accessibility themes</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3 class="heading-4">Optimized Performance</h3>
+          <p>Single CSS file, no duplication, efficient variables</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">♿</div>
+          <h3 class="heading-4">Accessibility First</h3>
+          <p>WCAG compliant, screen reader support, reduced motion</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3 class="heading-4">Responsive Design</h3>
+          <p>Mobile-first approach with flexible grid system</p>
+        </div>
+      </div>
     </header>
     
     <!-- Color System -->
     <section id="colors" class="demo-section">
-      <h2 class="heading-2 mb-lg">Color System</h2>
+      <h2 class="heading-2 mb-4">Unified Color System</h2>
       
-      <h3 class="heading-3 mb-md">Primary Colors</h3>
+      <h3 class="heading-3 mb-3">Primary Palette</h3>
       <div class="row">
-        <div class="col-6 col-md-3 mb-md">
-          <div class="color-swatch bg-primary">Primary</div>
+        <div class="col-6 col-md-3 mb-3">
+          <div class="color-swatch" style="background-color: var(--primary-color);">Primary</div>
           <code>#2970df</code>
         </div>
-        <div class="col-6 col-md-3 mb-md">
-          <div class="color-swatch bg-primary-light">Primary Light</div>
+        <div class="col-6 col-md-3 mb-3">
+          <div class="color-swatch" style="background-color: var(--primary-light);">Light</div>
           <code>#5b92f0</code>
         </div>
-        <div class="col-6 col-md-3 mb-md">
-          <div class="color-swatch bg-primary-dark">Primary Dark</div>
+        <div class="col-6 col-md-3 mb-3">
+          <div class="color-swatch" style="background-color: var(--primary-dark);">Dark</div>
           <code>#1a5bc5</code>
         </div>
-        <div class="col-6 col-md-3 mb-md">
-          <div class="color-swatch bg-primary-subtle dark-text">Primary Subtle</div>
+        <div class="col-6 col-md-3 mb-3">
+          <div class="color-swatch dark-text" style="background-color: var(--primary-subtle);">Subtle</div>
           <code>#e9f0fd</code>
         </div>
       </div>
       
-      <h3 class="heading-3 mb-md mt-lg">Neutral Colors</h3>
+      <h3 class="heading-3 mb-3 mt-4">State Colors</h3>
       <div class="row">
-        <div class="col-6 col-md-3 mb-md">
-          <div class="color-swatch bg-background dark-text">Background</div>
-          <code>#f8f5f0</code>
-        </div>
-        <div class="col-6 col-md-3 mb-md">
-          <div class="color-swatch bg-surface dark-text">Surface</div>
-          <code>#ffffff</code>
-        </div>
-        <div class="col-6 col-md-3 mb-md">
-          <div class="color-swatch" style="background-color: var(--text-color);">Text</div>
-          <code>#333333</code>
-        </div>
-        <div class="col-6 col-md-3 mb-md">
-          <div class="color-swatch" style="background-color: var(--border-color); color: var(--text-color);">Border</div>
-          <code>#e0d9c8</code>
-        </div>
-      </div>
-      
-      <h3 class="heading-3 mb-md mt-lg">State Colors</h3>
-      <div class="row">
-        <div class="col-6 col-md-3 mb-md">
-          <div class="color-swatch bg-success">Success</div>
+        <div class="col-6 col-md-3 mb-3">
+          <div class="color-swatch" style="background-color: var(--success-color);">Success</div>
           <code>#38a169</code>
         </div>
-        <div class="col-6 col-md-3 mb-md">
-          <div class="color-swatch bg-error">Error</div>
+        <div class="col-6 col-md-3 mb-3">
+          <div class="color-swatch" style="background-color: var(--error-color);">Error</div>
           <code>#e53e3e</code>
         </div>
-        <div class="col-6 col-md-3 mb-md">
-          <div class="color-swatch bg-warning">Warning</div>
+        <div class="col-6 col-md-3 mb-3">
+          <div class="color-swatch" style="background-color: var(--warning-color);">Warning</div>
           <code>#dd6b20</code>
         </div>
-        <div class="col-6 col-md-3 mb-md">
-          <div class="color-swatch bg-info">Info</div>
+        <div class="col-6 col-md-3 mb-3">
+          <div class="color-swatch" style="background-color: var(--info-color);">Info</div>
           <code>#3182ce</code>
         </div>
       </div>
       
-      <h3 class="heading-3 mb-md mt-lg">Rainbow Gradient (Dark Theme)</h3>
-      <div class="color-swatch bg-gradient-rainbow-horizontal animate-rainbow-border">Rainbow Horizontal Gradient</div>
-      <div class="color-swatch bg-gradient-rainbow-vertical">Rainbow Vertical Gradient</div>
+      <h3 class="heading-3 mb-3 mt-4">Rainbow Gradients (Dark Theme Enhanced)</h3>
+      <div class="row">
+        <div class="col-12 col-md-6 mb-3">
+          <div class="color-swatch bg-gradient-rainbow-horizontal animate-rainbow-border">
+            Horizontal Rainbow
+          </div>
+        </div>
+        <div class="col-12 col-md-6 mb-3">
+          <div class="color-swatch bg-gradient-rainbow-vertical">
+            Vertical Rainbow
+          </div>
+        </div>
+      </div>
     </section>
     
     <!-- Typography -->
     <section id="typography" class="demo-section">
-      <h2 class="heading-2 mb-lg">Typography</h2>
+      <h2 class="heading-2 mb-4">Typography System</h2>
       
-      <h3 class="heading-3 mb-md">Font Families</h3>
-      <div class="row mb-lg">
-        <div class="col-12 col-md-6 mb-md">
-          <h4 class="heading-4 mb-sm">Inter (Base Font)</h4>
-          <p style="font-family: var(--base-font);">
-            Primary UI font for all interface elements and body text.
-            <span class="font-light">Light 300</span> |
-            <span class="font-regular">Regular 400</span> |
-            <span class="font-medium">Medium 500</span> |
-            <span class="font-semibold">Semibold 600</span>
+      <div class="row mb-4">
+        <div class="col-12 col-md-6">
+          <h3 class="heading-3 mb-3">Font Families</h3>
+          <p style="font-family: var(--font-base); font-size: var(--font-size-lg);">
+            <strong>Inter (Base)</strong><br>
+            Primary UI font for interfaces and body text
+          </p>
+          <p style="font-family: var(--font-display); font-size: var(--font-size-lg);">
+            <strong>Playfair Display</strong><br>
+            Elegant serif for headings and display text
+          </p>
+          <p style="font-family: var(--font-mono); font-size: var(--font-size-lg);">
+            <strong>SFMono-Regular (Code)</strong><br>
+            Monospace font for code and technical content
           </p>
         </div>
-        <div class="col-12 col-md-6 mb-md">
-          <h4 class="heading-4 mb-sm">Playfair Display (Display Font)</h4>
-          <p style="font-family: var(--display-font);">
-            Heading font for key titles and large display text.
-            <span class="font-regular">Regular 400</span> |
-            <span class="font-bold">Bold 700</span> |
-            <span style="font-style: italic;">Italic</span>
-          </p>
+        <div class="col-12 col-md-6">
+          <h3 class="heading-3 mb-3">Modular Scale (1.2 Ratio)</h3>
+          <div style="line-height: 1.2;">
+            <h1 class="heading-1 mb-2">Heading 1 (2.986rem)</h1>
+            <h2 class="heading-2 mb-2">Heading 2 (2.488rem)</h2>
+            <h3 class="heading-3 mb-2">Heading 3 (2.074rem)</h3>
+            <h4 class="heading-4 mb-2">Heading 4 (1.728rem)</h4>
+            <h5 class="heading-5 mb-2">Heading 5 (1.44rem)</h5>
+            <h6 class="heading-6 mb-2">Heading 6 (1.2rem)</h6>
+            <p class="text-base mb-2">Body text (1rem)</p>
+            <p class="text-small mb-2">Small text (0.833rem)</p>
+            <p class="text-xs">Extra small (0.694rem)</p>
+          </div>
         </div>
       </div>
       
-      <h3 class="heading-3 mb-md">Type Scale</h3>
-      <h1 class="heading-1 mb-xs">Heading 1 (2.986rem / 47.8px)</h1>
-      <h2 class="heading-2 mb-xs">Heading 2 (2.488rem / 39.8px)</h2>
-      <h3 class="heading-3 mb-xs">Heading 3 (2.074rem / 33.2px)</h3>
-      <h4 class="heading-4 mb-xs">Heading 4 (1.728rem / 27.6px)</h4>
-      <h5 class="heading-5 mb-xs">Heading 5 (1.44rem / 23px)</h5>
-      <h6 class="heading-6 mb-sm">Heading 6 (1.2rem / 19.2px)</h6>
-      
-      <p class="text-lead mb-sm">Lead paragraph text (1.44rem / 23px)</p>
-      <p class="text-base mb-sm">Base paragraph text (1rem / 16px). This is the standard body text used throughout the interface.</p>
-      <p class="text-small mb-sm">Small text (0.833rem / 13.3px) used for secondary information.</p>
-      <p class="text-xs mb-lg">Extra small text (0.694rem / 11.1px) used for metadata and fine print.</p>
-      
-      <h3 class="heading-3 mb-md">Text Styles</h3>
-      <p class="font-light mb-sm">Light weight text</p>
-      <p class="font-regular mb-sm">Regular weight text</p>
-      <p class="font-medium mb-sm">Medium weight text</p>
-      <p class="font-semibold mb-sm">Semibold weight text</p>
-      <p class="font-bold mb-sm">Bold weight text</p>
-      <p class="text-uppercase mb-sm">Uppercase text with tracking</p>
-      <p class="text-gradient-rainbow mb-sm">Rainbow gradient text</p>
-      <p class="text-gradient-primary">Primary gradient text</p>
+      <h3 class="heading-3 mb-3">Text Styles & Utilities</h3>
+      <div class="row">
+        <div class="col-12 col-md-6">
+          <p class="font-light mb-2">Light weight text</p>
+          <p class="font-regular mb-2">Regular weight text</p>
+          <p class="font-medium mb-2">Medium weight text</p>
+          <p class="font-semibold mb-2">Semibold weight text</p>
+          <p class="font-bold mb-2">Bold weight text</p>
+        </div>
+        <div class="col-12 col-md-6">
+          <p class="text-uppercase mb-2">Uppercase with tracking</p>
+          <p class="text-gradient-rainbow mb-2">Rainbow gradient text</p>
+          <p class="text-gradient-primary mb-2">Primary gradient text</p>
+          <p class="text-truncate" style="width: 200px;">This text will be truncated with ellipsis</p>
+        </div>
+      </div>
     </section>
     
     <!-- Components -->
     <section id="components" class="demo-section">
-      <h2 class="heading-2 mb-lg">Components</h2>
+      <h2 class="heading-2 mb-4">Component Library</h2>
       
-      <h3 class="heading-3 mb-md">Buttons</h3>
-      <div class="mb-md">
-        <button class="btn btn-primary mr-sm mb-sm">Primary Button</button>
-        <button class="btn btn-secondary mr-sm mb-sm">Secondary Button</button>
-        <button class="btn btn-text mb-sm">Text Button</button>
+      <h3 class="heading-3 mb-3">Buttons</h3>
+      <div class="mb-4">
+        <button class="btn btn-primary mr-2 mb-2">Primary Button</button>
+        <button class="btn btn-secondary mr-2 mb-2">Secondary Button</button>
+        <button class="btn btn-text mb-2">Text Button</button>
       </div>
-      <div class="mb-lg">
-        <button class="btn btn-primary btn-lg mr-sm mb-sm">Large Button</button>
-        <button class="btn btn-primary mr-sm mb-sm">Default Button</button>
-        <button class="btn btn-primary btn-sm mb-sm">Small Button</button>
+      <div class="mb-4">
+        <button class="btn btn-primary btn-lg mr-2 mb-2">Large</button>
+        <button class="btn btn-primary mr-2 mb-2">Default</button>
+        <button class="btn btn-primary btn-sm mb-2">Small</button>
       </div>
       
-      <h3 class="heading-3 mb-md">Cards</h3>
+      <h3 class="heading-3 mb-3 mt-4">Cards</h3>
       <div class="row">
-        <div class="col-12 col-md-6 mb-md">
+        <div class="col-12 col-md-6 mb-3">
           <div class="card">
             <div class="card-header">
-              <h4 class="card-title">Card Title</h4>
+              <h4 class="card-title">Standard Card</h4>
             </div>
             <div class="card-body">
-              <p>This is a standard card with header, body, and footer sections.</p>
-            </div>
-            <div class="card-footer">
-              <button class="btn btn-secondary">Action</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 mb-md">
-          <div class="card card-primary">
-            <div class="card-header">
-              <h4 class="card-title">Primary Card</h4>
-            </div>
-            <div class="card-body">
-              <p>This is a primary variant card with a colored left border.</p>
+              <p>This is a standard card component with header, body, and footer sections using the unified styling system.</p>
             </div>
             <div class="card-footer">
               <button class="btn btn-primary">Action</button>
             </div>
           </div>
         </div>
-      </div>
-      
-      <h3 class="heading-3 mb-md mt-lg">Messages</h3>
-      <div class="message-container">
-        <div class="message user-message">
-          <div class="message-metadata">
-            <span>User</span>
-            <span class="message-time">10:45 AM</span>
+        <div class="col-12 col-md-6 mb-3">
+          <div class="card card-primary">
+            <div class="card-header">
+              <h4 class="card-title">Primary Card</h4>
+            </div>
+            <div class="card-body">
+              <p>This is a primary variant card with enhanced styling and hover effects built into the unified system.</p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-secondary">Secondary Action</button>
+            </div>
           </div>
-          <div class="message-content">
-            <p>How does the rainbow gradient animation work?</p>
-          </div>
-        </div>
-        
-        <div class="message ai-message">
-          <div class="message-metadata">
-            <span>Assistant</span>
-            <span class="message-time">10:46 AM</span>
-          </div>
-          <div class="message-content">
-            <p>The rainbow gradient is created using CSS linear-gradient with multiple color stops, and animated with a keyframe animation that shifts the background position.</p>
-            <p>Here's the basic technique:</p>
-            <pre class="text-code p-sm">
-.rainbow-gradient {
-  background: linear-gradient(90deg, 
-    var(--rainbow-1), 
-    var(--rainbow-8), 
-    var(--rainbow-1));
-  background-size: 200% 100%;
-  animation: rainbow-border 4s linear infinite;
-}
-
-@keyframes rainbow-border {
-  0% { background-position: 0% 0; }
-  100% { background-position: 200% 0; }
-}</pre>
-          </div>
-        </div>
-        
-        <div class="system-message">
-          System message providing additional context
         </div>
       </div>
       
-      <h3 class="heading-3 mb-md mt-lg">Form Elements</h3>
+      <h3 class="heading-3 mb-3 mt-4">Forms</h3>
       <div class="row">
         <div class="col-12 col-md-6">
           <div class="form-group">
             <label class="form-label" for="textInput">Text Input</label>
-            <input type="text" id="textInput" class="form-input" placeholder="Enter text">
+            <input type="text" id="textInput" class="form-input" placeholder="Enter text here">
           </div>
           
           <div class="form-group">
-            <label class="form-label" for="textArea">Text Area</label>
-            <textarea id="textArea" class="form-input form-textarea" placeholder="Enter longer text"></textarea>
-          </div>
-        </div>
-        
-        <div class="col-12 col-md-6">
-          <div class="form-group">
             <label class="form-label" for="selectInput">Select Input</label>
             <select id="selectInput" class="form-select">
-              <option value="">Select an option</option>
+              <option value="">Choose an option</option>
               <option value="1">Option 1</option>
               <option value="2">Option 2</option>
               <option value="3">Option 3</option>
             </select>
           </div>
-          
+        </div>
+        
+        <div class="col-12 col-md-6">
           <div class="form-group">
-            <label class="checkbox-label">
-              <input type="checkbox" class="form-checkbox"> 
-              Checkbox option
-            </label>
-            
-            <label class="radio-label">
-              <input type="radio" name="radioOption" class="form-radio"> 
-              Radio option 1
-            </label>
-            
-            <label class="radio-label">
-              <input type="radio" name="radioOption" class="form-radio"> 
-              Radio option 2
-            </label>
+            <label class="form-label" for="textArea">Text Area</label>
+            <textarea id="textArea" class="form-textarea" placeholder="Enter longer text here" rows="4"></textarea>
           </div>
         </div>
       </div>
@@ -339,51 +444,51 @@
     
     <!-- Animations -->
     <section id="animations" class="demo-section">
-      <h2 class="heading-2 mb-lg">Animations</h2>
+      <h2 class="heading-2 mb-4">Animation System</h2>
       
       <div class="row">
-        <div class="col-6 col-md-3 mb-lg">
+        <div class="col-6 col-md-3 mb-4">
           <div class="animation-demo">
-            <h4 class="heading-5 mb-md">Fade In</h4>
-            <div class="demo-element fade-in"></div>
-            <button class="btn btn-primary mt-md replay-animation">Replay</button>
+            <h5 class="heading-5 mb-3">Fade In</h5>
+            <div class="demo-element fade-in" id="fadeDemo"></div>
+            <button class="btn btn-sm btn-secondary mt-3" onclick="replayAnimation('fadeDemo', 'fade-in')">Replay</button>
           </div>
         </div>
         
-        <div class="col-6 col-md-3 mb-lg">
+        <div class="col-6 col-md-3 mb-4">
           <div class="animation-demo">
-            <h4 class="heading-5 mb-md">Slide In</h4>
-            <div class="demo-element slide-in-top"></div>
-            <button class="btn btn-primary mt-md replay-animation">Replay</button>
+            <h5 class="heading-5 mb-3">Slide In</h5>
+            <div class="demo-element slide-in-top" id="slideDemo"></div>
+            <button class="btn btn-sm btn-secondary mt-3" onclick="replayAnimation('slideDemo', 'slide-in-top')">Replay</button>
           </div>
         </div>
         
-        <div class="col-6 col-md-3 mb-lg">
+        <div class="col-6 col-md-3 mb-4">
           <div class="animation-demo">
-            <h4 class="heading-5 mb-md">Pulse</h4>
+            <h5 class="heading-5 mb-3">Pulse</h5>
             <div class="demo-element pulse"></div>
           </div>
         </div>
         
-        <div class="col-6 col-md-3 mb-lg">
+        <div class="col-6 col-md-3 mb-4">
           <div class="animation-demo">
-            <h4 class="heading-5 mb-md">Bounce</h4>
+            <h5 class="heading-5 mb-3">Bounce</h5>
             <div class="demo-element bounce"></div>
           </div>
         </div>
       </div>
       
-      <div class="row">
-        <div class="col-12 col-md-6 mb-lg">
+      <div class="row mt-4">
+        <div class="col-12 col-md-6 mb-4">
           <div class="animation-demo">
-            <h4 class="heading-5 mb-md">Rainbow Border</h4>
-            <div class="demo-element border-rainbow animate-rainbow-border"></div>
+            <h5 class="heading-5 mb-3">Rainbow Border (Dark Theme)</h5>
+            <div class="demo-element animate-rainbow-border" style="border: 2px solid; background: linear-gradient(90deg, var(--rainbow-1), var(--rainbow-8)); background-size: 200% 100%;"></div>
           </div>
         </div>
         
-        <div class="col-12 col-md-6 mb-lg">
+        <div class="col-12 col-md-6 mb-4">
           <div class="animation-demo">
-            <h4 class="heading-5 mb-md">Typing Indicator</h4>
+            <h5 class="heading-5 mb-3">Typing Indicator</h5>
             <div class="typing-indicator">
               <span></span>
               <span></span>
@@ -392,84 +497,115 @@
           </div>
         </div>
       </div>
-      
-      <div class="row mt-lg">
-        <div class="col-12">
-          <div class="card dark-theme-only">
-            <div class="card-header">
-              <h4 class="card-title">Dark Theme Only Features</h4>
-            </div>
-            <div class="card-body">
-              <p>The dark theme includes special animations and effects that are only visible when the dark theme is enabled, such as enhanced rainbow gradients and glow effects.</p>
-              <p>Try toggling the dark theme using the button in the top-right corner to see these effects.</p>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
     
-    <!-- Interactive Demo -->
+    <!-- Interactive Chat Demo -->
     <section class="demo-section">
-      <h2 class="heading-2 mb-lg">Interactive Chat Example</h2>
+      <h2 class="heading-2 mb-4">Interactive Demo</h2>
       
       <div class="chat-container">
         <div class="header">
           <h1>Brand Demo Chat</h1>
         </div>
         
-        <div class="chat-messages">
+        <div class="chat-messages" id="chatMessages">
           <div class="message ai-message">
             <div class="message-metadata">
               <span>Assistant</span>
               <span class="message-time">Just now</span>
             </div>
             <div class="message-content">
-              <p>Hello! This is an example of our brand styling applied to a chat interface. How can I help you today?</p>
+              <p>Welcome to the unified brand style guide! This chat demonstrates our theming system. Try the theme toggles in the top-right corner to see how everything adapts seamlessly.</p>
             </div>
+          </div>
+          
+          <div class="system-message">
+            Theme system supports light, dark, high-contrast, and accessibility modes
           </div>
         </div>
         
         <div class="input-container">
-          <input type="text" id="messageInput" placeholder="Type your message here...">
+          <input type="text" id="messageInput" class="form-input" placeholder="Type your message here...">
           <button id="sendButton" class="btn btn-primary">Send</button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Implementation Guide -->
+    <section class="demo-section">
+      <h2 class="heading-2 mb-4">Implementation Guide</h2>
+      
+      <div class="row">
+        <div class="col-12 col-md-6">
+          <h3 class="heading-3 mb-3">Quick Start</h3>
+          <pre><code>&lt;!-- Include the unified CSS file --&gt;
+&lt;link rel="stylesheet" href="brand-reference.css"&gt;
+
+&lt;!-- Toggle themes with JavaScript --&gt;
+&lt;script&gt;
+document.body.classList.toggle('dark-theme');
+document.body.classList.toggle('high-contrast');
+document.body.classList.toggle('large-text');
+&lt;/script&gt;</code></pre>
+        </div>
+        
+        <div class="col-12 col-md-6">
+          <h3 class="heading-3 mb-3">Key Benefits</h3>
+          <ul>
+            <li><strong>Single File:</strong> No more multiple CSS imports</li>
+            <li><strong>No Duplication:</strong> Optimized and deduplicated rules</li>
+            <li><strong>CSS Variables:</strong> Easy theming and customization</li>
+            <li><strong>Accessibility:</strong> WCAG compliant with screen reader support</li>
+            <li><strong>Performance:</strong> Faster loading and better caching</li>
+            <li><strong>Responsive:</strong> Mobile-first with flexible grid</li>
+          </ul>
         </div>
       </div>
     </section>
   </div>
   
   <script>
-    // Theme toggling
-    document.getElementById('themeToggle').addEventListener('click', function() {
+    // Theme management
+    const themeButtons = {
+      darkTheme: document.getElementById('darkTheme'),
+      highContrast: document.getElementById('highContrast'),
+      largeText: document.getElementById('largeText'),
+      dyslexicFont: document.getElementById('dyslexicFont')
+    };
+    
+    // Theme toggle functions
+    themeButtons.darkTheme.addEventListener('click', () => {
       document.body.classList.toggle('dark-theme');
+      themeButtons.darkTheme.classList.toggle('active');
     });
     
-    // Animation replay
-    document.querySelectorAll('.replay-animation').forEach(button => {
-      button.addEventListener('click', function() {
-        const element = this.parentNode.querySelector('.demo-element');
-        const animations = ['fade-in', 'slide-in-top', 'pulse', 'bounce', 'scale-in'];
-        
-        // Store original classes
-        const originalClasses = element.className;
-        
-        // Remove animation classes
-        animations.forEach(anim => {
-          element.classList.remove(anim);
-        });
-        
-        // Force reflow
-        void element.offsetWidth;
-        
-        // Add back original classes
-        animations.forEach(anim => {
-          if (originalClasses.includes(anim)) {
-            element.classList.add(anim);
-          }
-        });
-      });
+    themeButtons.highContrast.addEventListener('click', () => {
+      document.body.classList.toggle('high-contrast');
+      themeButtons.highContrast.classList.toggle('active');
     });
     
-    // Simple chat demo
+    themeButtons.largeText.addEventListener('click', () => {
+      document.body.classList.toggle('large-text');
+      themeButtons.largeText.classList.toggle('active');
+    });
+    
+    themeButtons.dyslexicFont.addEventListener('click', () => {
+      document.body.classList.toggle('font-open-dyslexic');
+      themeButtons.dyslexicFont.classList.toggle('active');
+    });
+    
+    // Animation replay function
+    function replayAnimation(elementId, animationClass) {
+      const element = document.getElementById(elementId);
+      element.classList.remove(animationClass);
+      
+      // Force reflow
+      void element.offsetWidth;
+      
+      element.classList.add(animationClass);
+    }
+    
+    // Chat functionality
     document.getElementById('sendButton').addEventListener('click', sendMessage);
     document.getElementById('messageInput').addEventListener('keypress', function(e) {
       if (e.key === 'Enter') {
@@ -479,7 +615,7 @@
     
     function sendMessage() {
       const input = document.getElementById('messageInput');
-      const messages = document.querySelector('.chat-messages');
+      const messages = document.getElementById('chatMessages');
       
       if (input.value.trim() === '') return;
       
@@ -498,6 +634,7 @@
       messages.appendChild(userMessage);
       
       // Clear input
+      const messageText = input.value;
       input.value = '';
       
       // Scroll to bottom
@@ -505,8 +642,20 @@
       
       // Show typing indicator
       const typingIndicator = document.createElement('div');
-      typingIndicator.className = 'typing-indicator';
-      typingIndicator.innerHTML = '<span></span><span></span><span></span>';
+      typingIndicator.className = 'message ai-message';
+      typingIndicator.innerHTML = `
+        <div class="message-metadata">
+          <span>Assistant</span>
+          <span class="message-time">typing...</span>
+        </div>
+        <div class="message-content">
+          <div class="typing-indicator">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      `;
       messages.appendChild(typingIndicator);
       messages.scrollTop = messages.scrollHeight;
       
@@ -524,7 +673,8 @@
             <span class="message-time">Just now</span>
           </div>
           <div class="message-content">
-            <p>This is a demonstration of the message component styling. Your message was: "${userMessage.querySelector('p').textContent}"</p>
+            <p>You wrote: "<em>${messageText}</em>"</p>
+            <p>This demonstrates the unified brand styling with proper theming, accessibility features, and responsive design. Try switching themes to see how the interface adapts!</p>
           </div>
         `;
         messages.appendChild(aiMessage);
@@ -533,6 +683,15 @@
         messages.scrollTop = messages.scrollHeight;
       }, 1500);
     }
+    
+    // Add some demo functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      // Animate in demo elements
+      const demoElements = document.querySelectorAll('.fade-in, .slide-in-top');
+      demoElements.forEach((el, index) => {
+        el.style.animationDelay = `${index * 0.1}s`;
+      });
+    });
   </script>
 </body>
 </html> 
