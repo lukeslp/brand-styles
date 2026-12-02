@@ -1,6 +1,7 @@
 /*--------------------------------------
- * Slate Chat Application Styles
+ * Legacy Slate Chat Application Styles
  * A unified UX for multiple chat providers
+ * Retained for existing integrations. Use brand-reference.css for new work.
  *--------------------------------------*/
 
 /* CSS Structure Index:
@@ -17,11 +18,6 @@
  * 11. responsive.css - Media queries and responsive design
  */
 
-/* Note: This modular CSS structure replaces the previous monolithic styles.css file.
- * All styles have been separated into logical modules for improved maintainability
- * and scalability. To revert back, use the original styles.css instead of this index.
- */
-
 /* Import all CSS modules */
 @import 'variables.css';
 @import 'base.css';
@@ -33,4 +29,4 @@
 @import 'utilities.css';
 @import 'animations.css';
 @import 'themes.css';
-@import 'responsive.css'; 
+@import 'responsive.css';
