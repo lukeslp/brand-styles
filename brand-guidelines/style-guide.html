@@ -220,32 +220,31 @@
 <body>
   <!-- Theme controls -->
   <div class="theme-toggle">
-    <button id="darkTheme" class="theme-btn">🌙 Dark</button>
-    <button id="highContrast" class="theme-btn">🔍 High Contrast</button>
-    <button id="largeText" class="theme-btn">🔤 Large Text</button>
-    <button id="dyslexicFont" class="theme-btn">📖 Dyslexic Font</button>
+    <button id="darkTheme" class="theme-btn" aria-pressed="false">🌙 Dark</button>
+    <button id="highContrast" class="theme-btn" aria-pressed="false">🔍 High Contrast</button>
+    <button id="largeText" class="theme-btn" aria-pressed="false">🔤 Large Text</button>
   </div>
 
   <div class="container my-5">
     <!-- Header -->
     <header class="demo-section text-center">
       <h1 class="text-display mb-3">Unified Brand Style Guide</h1>
-      <p class="text-lead">Comprehensive design system showcasing the optimized brand reference CSS</p>
+      <p class="text-lead">Reusable styles, themes, and components from brand-reference.css</p>
       <div class="feature-grid">
         <div class="feature-card">
           <div class="feature-icon">🎨</div>
-          <h3 class="heading-4">Complete Theming</h3>
-          <p>Light, dark, high-contrast, and accessibility themes</p>
+          <h3 class="heading-4">Themes</h3>
+          <p>Light, dark, high-contrast, and large-text options</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">⚡</div>
-          <h3 class="heading-4">Optimized Performance</h3>
-          <p>Single CSS file, no duplication, efficient variables</p>
+          <h3 class="heading-4">Single Stylesheet</h3>
+          <p>One stylesheet for components, utilities, and theme variables</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">♿</div>
-          <h3 class="heading-4">Accessibility First</h3>
-          <p>WCAG compliant, screen reader support, reduced motion</p>
+          <h3 class="heading-4">Accessibility Controls</h3>
+          <p>High contrast, larger text, and reduced-motion styles. Accessibility testing is still needed.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">📱</div>
@@ -515,7 +514,7 @@
               <span class="message-time">Just now</span>
             </div>
             <div class="message-content">
-              <p>Welcome to the unified brand style guide! This chat demonstrates our theming system. Try the theme toggles in the top-right corner to see how everything adapts seamlessly.</p>
+              <p>Welcome to the brand style guide! This chat demonstrates the theming system. Try the theme toggles in the top-right corner to see how the styles change.</p>
             </div>
           </div>
           
@@ -550,14 +549,14 @@ document.body.classList.toggle('large-text');
         </div>
         
         <div class="col-12 col-md-6">
-          <h3 class="heading-3 mb-3">Key Benefits</h3>
+          <h3 class="heading-3 mb-3">Implementation Notes</h3>
           <ul>
-            <li><strong>Single File:</strong> No more multiple CSS imports</li>
-            <li><strong>No Duplication:</strong> Optimized and deduplicated rules</li>
-            <li><strong>CSS Variables:</strong> Easy theming and customization</li>
-            <li><strong>Accessibility:</strong> WCAG compliant with screen reader support</li>
-            <li><strong>Performance:</strong> Faster loading and better caching</li>
-            <li><strong>Responsive:</strong> Mobile-first with flexible grid</li>
+            <li><strong>Stylesheet:</strong> Load brand-reference.css without the legacy modules</li>
+            <li><strong>CSS Variables:</strong> Customize colors, spacing, and typography</li>
+            <li><strong>Accessibility:</strong> Test keyboard use, screen readers, contrast, and zoom in your integration</li>
+            <li><strong>Fonts:</strong> Inter and Playfair Display load from Google Fonts; offline use falls back to system fonts</li>
+            <li><strong>Optional Fonts:</strong> Open Dyslexic is not bundled or loaded, so this demo has no font toggle</li>
+            <li><strong>Responsive:</strong> Flexible grid and responsive styles</li>
           </ul>
         </div>
       </div>
@@ -569,29 +568,26 @@ document.body.classList.toggle('large-text');
     const themeButtons = {
       darkTheme: document.getElementById('darkTheme'),
       highContrast: document.getElementById('highContrast'),
-      largeText: document.getElementById('largeText'),
-      dyslexicFont: document.getElementById('dyslexicFont')
+      largeText: document.getElementById('largeText')
     };
     
     // Theme toggle functions
     themeButtons.darkTheme.addEventListener('click', () => {
-      document.body.classList.toggle('dark-theme');
-      themeButtons.darkTheme.classList.toggle('active');
+      const enabled = document.body.classList.toggle('dark-theme');
+      themeButtons.darkTheme.classList.toggle('active', enabled);
+      themeButtons.darkTheme.setAttribute('aria-pressed', String(enabled));
     });
     
     themeButtons.highContrast.addEventListener('click', () => {
-      document.body.classList.toggle('high-contrast');
-      themeButtons.highContrast.classList.toggle('active');
+      const enabled = document.body.classList.toggle('high-contrast');
+      themeButtons.highContrast.classList.toggle('active', enabled);
+      themeButtons.highContrast.setAttribute('aria-pressed', String(enabled));
     });
     
     themeButtons.largeText.addEventListener('click', () => {
-      document.body.classList.toggle('large-text');
-      themeButtons.largeText.classList.toggle('active');
-    });
-    
-    themeButtons.dyslexicFont.addEventListener('click', () => {
-      document.body.classList.toggle('font-open-dyslexic');
-      themeButtons.dyslexicFont.classList.toggle('active');
+      const enabled = document.body.classList.toggle('large-text');
+      themeButtons.largeText.classList.toggle('active', enabled);
+      themeButtons.largeText.setAttribute('aria-pressed', String(enabled));
     });
     
     // Animation replay function
@@ -628,9 +624,10 @@ document.body.classList.toggle('large-text');
           <span class="message-time">Just now</span>
         </div>
         <div class="message-content">
-          <p>${input.value}</p>
+          <p></p>
         </div>
       `;
+      userMessage.querySelector('.message-content p').textContent = input.value;
       messages.appendChild(userMessage);
       
       // Clear input
@@ -673,10 +670,11 @@ document.body.classList.toggle('large-text');
             <span class="message-time">Just now</span>
           </div>
           <div class="message-content">
-            <p>You wrote: "<em>${messageText}</em>"</p>
+            <p>You wrote: "<em></em>"</p>
             <p>This demonstrates the unified brand styling with proper theming, accessibility features, and responsive design. Try switching themes to see how the interface adapts!</p>
           </div>
         `;
+        aiMessage.querySelector('.message-content em').textContent = messageText;
         messages.appendChild(aiMessage);
         
         // Scroll to bottom
@@ -694,4 +692,4 @@ document.body.classList.toggle('large-text');
     });
   </script>
 </body>
-</html> 
+</html>

@@ -1,15 +1,15 @@
 /* ==========================================================================
-   COMPREHENSIVE BRAND REFERENCE - UNIFIED STYLE GUIDE
+   BRAND REFERENCE - SUPPORTED STYLESHEET
    ========================================================================== */
 
 /**
- * Purpose: Complete brand style system for Assisted.site projects
+ * Purpose: Reusable brand styles for Assisted.site projects
  * Features: Color system, typography, animations, components, accessibility
  * I/O: CSS variables and classes for brand-consistent styling
  * 
- * This unified reference contains all critical brand elements optimized for
- * easy reference and transfer to new projects. Includes complete theming,
- * accessibility features, and responsive design patterns.
+ * Use this stylesheet for new integrations and the interactive style guide.
+ * The root Slate modules and numbered brand-guidelines modules are legacy
+ * references. Load one system at a time; their selectors and tokens overlap.
  */
 
 /* ====== FONT IMPORTS ====== */
@@ -54,7 +54,7 @@
   --font-display: 'Playfair Display', Georgia, serif;
   --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   
-  /* Accessible font alternatives */
+  /* Optional font families; integrations must load these fonts separately. */
   --font-open-sans: 'Open Sans', var(--font-base);
   --font-open-inclusive: 'Open Inclusive', var(--font-base);
   --font-open-dyslexic: 'Open Dyslexic', var(--font-base);
@@ -234,7 +234,16 @@ body.high-contrast {
 
 /* ====== LARGE TEXT THEME ====== */
 body.large-text {
-  font-size: 120%;
+  /* Scale the rem-based type tokens used by headings, controls, and body text. */
+  --font-size-xs: 0.8328rem;
+  --font-size-sm: 0.9996rem;
+  --font-size-base: 1.2rem;
+  --font-size-md: 1.44rem;
+  --font-size-lg: 1.728rem;
+  --font-size-xl: 2.0736rem;
+  --font-size-2xl: 2.4888rem;
+  --font-size-3xl: 2.9856rem;
+  --font-size-4xl: 3.5832rem;
   line-height: 1.5;
 }
 
@@ -794,7 +803,7 @@ body.high-contrast :focus {
   outline: 3px dashed var(--primary-color);
 }
 
-/* ====== ACCESSIBLE FONT ALTERNATIVES ====== */
+/* ====== OPTIONAL FONT ALTERNATIVES (FONT FILES NOT INCLUDED) ====== */
 .font-open-dyslexic {
   font-family: var(--font-open-dyslexic);
   letter-spacing: 0.05em;
@@ -942,6 +951,16 @@ body.font-open-dyslexic {
     --font-size-md: 1.1rem;
   }
 
+  /* Keep enlargement at 20% of this breakpoint's type scale. */
+  body.large-text {
+    --font-size-4xl: 2.9856rem;
+    --font-size-3xl: 2.4888rem;
+    --font-size-2xl: 2.0736rem;
+    --font-size-xl: 1.728rem;
+    --font-size-lg: 1.44rem;
+    --font-size-md: 1.32rem;
+  }
+
   .container {
     padding: 0 var(--spacing-sm);
   }
@@ -955,6 +974,15 @@ body.font-open-dyslexic {
     --font-size-xl: 1.2rem;
     --font-size-lg: 1.1rem;
     --font-size-md: 1rem;
+  }
+
+  body.large-text {
+    --font-size-4xl: 2.4888rem;
+    --font-size-3xl: 2.0736rem;
+    --font-size-2xl: 1.728rem;
+    --font-size-xl: 1.44rem;
+    --font-size-lg: 1.32rem;
+    --font-size-md: 1.2rem;
   }
 }
 
@@ -1007,7 +1035,7 @@ body.font-open-dyslexic {
  * 5. ACCESSIBILITY:
  *    - .sr-only for screen reader only content
  *    - .skip-link for keyboard navigation
- *    - Font alternatives with .font-open-dyslexic
+ *    - .font-open-dyslexic requires a separately loaded Open Dyslexic font
  * 
  * 6. CUSTOMIZATION:
  *    - Override CSS variables in :root to customize colors/spacing
@@ -1016,4 +1044,4 @@ body.font-open-dyslexic {
  * 
  * For complete brand implementation, this reference should be used alongside
  * project-specific components and any additional UI library integrations.
- */ 
+ */
