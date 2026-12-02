@@ -951,6 +951,16 @@ body.font-open-dyslexic {
     --font-size-md: 1.1rem;
   }
 
+  /* Keep enlargement at 20% of this breakpoint's type scale. */
+  body.large-text {
+    --font-size-4xl: 2.9856rem;
+    --font-size-3xl: 2.4888rem;
+    --font-size-2xl: 2.0736rem;
+    --font-size-xl: 1.728rem;
+    --font-size-lg: 1.44rem;
+    --font-size-md: 1.32rem;
+  }
+
   .container {
     padding: 0 var(--spacing-sm);
   }
@@ -964,6 +974,15 @@ body.font-open-dyslexic {
     --font-size-xl: 1.2rem;
     --font-size-lg: 1.1rem;
     --font-size-md: 1rem;
+  }
+
+  body.large-text {
+    --font-size-4xl: 2.4888rem;
+    --font-size-3xl: 2.0736rem;
+    --font-size-2xl: 1.728rem;
+    --font-size-xl: 1.44rem;
+    --font-size-lg: 1.32rem;
+    --font-size-md: 1.2rem;
   }
 }
 

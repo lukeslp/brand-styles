@@ -8,7 +8,7 @@ The root Slate modules imported by `index.css` and the numbered `brand-guideline
 
 ## Cleanup: 2026-12-02
 
-Source: this repository's `brand-reference.css`, `brand-guidelines/style-guide.html`, legacy modules, and Git history. Changes are local and uncommitted on the cleanup branch; nothing has been deployed or published.
+Source: this repository's `brand-reference.css`, `brand-guidelines/style-guide.html`, legacy modules, and Git history.
 
 - Added the MIT license with a 2025-2026 copyright range based on the first commit.
 - Added ignore rules for macOS metadata and editor backup/swap files. No tracked junk remained to remove.
@@ -20,6 +20,12 @@ Source: this repository's `brand-reference.css`, `brand-guidelines/style-guide.h
 - Removed the Open Dyslexic demo toggle because no font is bundled or loaded. The optional CSS helper remains for integrations that supply the font.
 - Replaced blanket accessibility and performance claims with specific behavior and testing limits.
 
+## Review Follow-up: 2026-12-02
+
+I added large-text overrides at the 768px and 480px breakpoints in `brand-reference.css`. The body-level desktop values previously overrode the responsive values inherited from `:root`. Each breakpoint now keeps its normal type scale and enlarges all nine type tokens by 20%. At 480px, the largest heading changes from 2.074rem to 2.4888rem.
+
+I removed the stale uncommitted-status sentence above. The original cleanup is recorded in commit `fadc454`.
+
 ## Verification and Remaining Work
 
 The repository has no test runner, type check, or build pipeline. Cleanup verification is performed offline; Google Fonts imports are not fetched. External fonts are third-party resources with separate licenses.
@@ -30,6 +36,7 @@ Checks on 2026-12-02 in the local cleanup checkout:
 - `python3 /private/tmp/verify-brand-styles.py`: passed local HTML/Markdown link and legacy CSS import checks, and extracted the script for syntax checking.
 - `node /private/tmp/verify-brand-styles-dom.cjs`: passed simulated DOM checks for literal message rendering, concurrent replies, blank input, click/Enter submission, input clearing, and repeated theme toggles. The check also rejected a version with the unsafe interpolations restored.
 - `python3 /private/tmp/verify-brand-styles-css.py`: parsed the changed CSS and inline demo CSS with an already installed parser; confirmed that all nine large-text tokens are 1.2 times their defaults.
+- `python3 /private/tmp/verify-brand-styles-responsive.py`: reproduced the responsive scaling failure before the follow-up, then passed source cascade checks for all nine tokens at 320, 479, 480, 481, 767, 768, 769, 1024, and 1440px. These checks cover both sides of each breakpoint and confirm 20% enlargement; they do not measure rendered browser sizes.
 - `git diff --check` and `git check-ignore`: passed whitespace and macOS/editor ignore checks.
 
 The verification scripts are temporary local files, not project dependencies. Chrome and the cached headless Chromium browser both failed to launch inside the sandbox; Chromium reported a denied Mach port registration. Rendered font sizes and real browser interaction remain unverified. The DOM simulation does not establish browser or assistive-technology behavior.
